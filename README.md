@@ -1,12 +1,11 @@
-# OplusMifaced-rs
+# mifaced-rs
 
-This project is based on [hoshikv/mifaced-rs](https://github.com/hoshikv/mifaced-rs).
+A native Rust implementation of the Android Face AIDL HAL with a QSEECom
+`seccammi` TA backend, including an OPlus/ColorOS-compatible enrollment layer.
 
-It is a native Rust implementation of the Android Face AIDL HAL, extended with
-an OPlus/ColorOS-compatible enrollment layer. The original project provides the
-`IFace`/`ISession` implementation, the Camera2 NDK pipeline, the QSEECom
-transport, and the `seccammi` TA protocol. This fork keeps that stack and adds
-the enrollment behavior expected by the OPlus biometrics framework:
+The HAL implements `IFace`/`ISession`, the Camera2 NDK pipeline, the QSEECom
+transport, and the `seccammi` TA protocol, and adds the enrollment behavior
+expected by the OPlus biometrics framework:
 
 - translation of stock TA `vendorCode` values into OPlus enrollment help codes;
 - a deterministic five-step enrollment progress sequence;
@@ -441,8 +440,6 @@ vendored Binder NDK wrapper with the required headers and symbol list.
 
 ## Credits
 
-The HAL structure and TA/camera plumbing come from
-[hoshikv/mifaced-rs](https://github.com/hoshikv/mifaced-rs). This fork adds the
-OPlus/ColorOS enrollment compatibility layer and the preview-retention fix.
-
-The current snapshot is tagged `oplus-mifaced`.
+The HAL structure and TA/camera plumbing are part of this repository; the
+OPlus/ColorOS enrollment compatibility layer and the preview-retention fix are
+integrated directly into the main tree.
